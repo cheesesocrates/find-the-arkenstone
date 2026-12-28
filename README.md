@@ -4,7 +4,7 @@ A first-person digging game in the browser. Dig through more than a hundred mill
 
 Play: https://find-the-arkenstone.vercel.app
 
-Made by [@ayanevenknow](https://www.instagram.com/ayanevenknow/)
+Made by [@ayanevenknow](https://www.instagram.com/ayanevenknow/). Support it on [Patreon](https://www.patreon.com/cw/Ayaonh).
 
 ## Run it
 
