@@ -1,0 +1,23 @@
+/* Debug menu: press the key under Escape */
+#debug {
+  position: fixed;
+  left: var(--edge);
+  top: 36%;
+  font-size: 20px;
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+/* The shop covers the whole screen, so the list steps aside. */
+#store:not([hidden]) ~ #debug {
+  display: none;
+}
+#debug ol {
+  padding: 0;
+  list-style: none;
+}
+#debug b {
+  margin-right: 8px;
+  color: var(--gold);
+}
+/* Performance readout */

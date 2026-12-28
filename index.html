@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14121f">
+<title>Find the Arkenstone</title>
+<meta name="description" content="Dig through a hundred million coins under the mountain.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23fff' d='M10 3h12l8 10-14 17L2 13z'/><path fill='%23b9c8ff' d='M10 3l6 10L2 13z'/><path fill='%23ffd0e6' d='M30 13L16 30V13z'/></svg>">
+</head>
+<body class="title">
+<canvas id="c" aria-label="The hoard under the mountain"></canvas>
+<main>
+  <section id="intro">
+    <h1 id="mark" aria-label="Find the Arkenstone"></h1>
+    <p class="lead">It is under there somewhere.</p>
+    <button id="start" type="button">Start digging</button>
+    <button id="fresh" type="button" hidden>New hoard</button>
+    <button id="gear" type="button">Settings</button>
+    <p class="keys"><b>WASD</b> walk <b>Mouse</b> look <b>Hold click</b> dig <b>Space</b> jump <b>E</b> shop, at the scale <b>L</b> secrets <b>Esc</b> settings <b>P</b> performance</p>
+    <p class="by">Made by <a href="https://www.instagram.com/ayanevenknow/" target="_blank" rel="noopener">@ayanevenknow</a> <a href="https://github.com/cheesesocrates" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
+
+  <section id="hud" aria-label="Your haul">
+    <div id="purse"><span id="gold">0</span></div>
+    <div id="rate"></div>
+    <div id="goal">
+      <i class="ic" id="goalIcon"></i>
+      <span id="goalName"></span>
+      <div class="bar"><i id="goalFill"></i></div>
+    </div>
+    <div id="hoard">
+      <span id="hoardText"></span>
+      <div class="bar"><i id="hoardFill"></i></div>
+      <span id="hoardNext"></span>
+    </div>
+    <div id="bag">
+      <div class="bar"><i id="fill"></i></div>
+      <span id="bagText">0 / 600</span>
+    </div>
+    <div id="powers"></div>
+    <div id="dot"></div>
+    <div id="streak"></div>
+    <div id="pop"></div>
+    <div id="nums"></div>
+    <div id="who"></div>
+    <div id="bark"><b id="barkName"></b><span id="barkText"></span></div>
+    <p id="hint" role="status"></p>
+    <div id="way">Scale <span id="wayD"></span></div>
+    <div id="found">
+      <span id="foundCount"></span>
+      <strong id="foundName"></strong>
+      <span id="foundGift"></span>
+    </div>
+  </section>
+
+  <section id="store" hidden aria-label="Shop">
+    <header>
+      <span id="storeGold"></span>
+      <button id="storeSecrets" type="button"></button>
+      <button id="storeOut" type="button">E  Back to digging</button>
+    </header>
+    <div id="shelves"></div>
+    <div id="pick" aria-live="polite">
+      <i class="ic" id="pickIcon"></i>
+      <h3 id="pickName"></h3>
+      <p id="pickLevel"></p>
+      <p id="pickText"></p>
+      <p id="pickKey"></p>
+      <p id="pickStat"></p>
+      <p id="pickLine"><span id="pickNow"></span> <b id="pickNext"></b></p>
+      <button id="buy" type="button"></button>
+      <p id="pickLack"></p>
+    </div>
+    <p id="storeSum"></p>
+  </section>
+
+  <section id="ledger" hidden aria-label="Secrets">
+    <p id="tally"></p>
+    <p id="ledgerSum"></p>
+    <ul id="riddles"></ul>
+  </section>
+
+  <section id="end" hidden>
+    <h2 id="mark2" aria-label="The Arkenstone"></h2>
+    <p id="endText"></p>
+    <button id="more" type="button">Keep digging</button>
+    <button id="again" type="button">New hoard</button>
+  </section>
+
+  <section id="graphics" hidden aria-label="Settings">
+    <div>
+      <h2>Settings</h2>
+      <p><span id="graphicsFps"></span> <span id="chip"></span></p>
+      <p id="chipHelp" hidden>That is the slow chip built into the processor. If this computer also has a graphics card, open Windows Settings, System, Display, Graphics, add your browser, pick High performance and restart the browser.</p>
+    </div>
+    <div id="sets"></div>
+    <button id="graphicsOut" type="button">Esc  Back to digging</button>
+  </section>
+
+  <aside id="perf" hidden aria-label="Performance"></aside>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

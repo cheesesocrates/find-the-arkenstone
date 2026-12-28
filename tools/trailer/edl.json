@@ -1,0 +1,13 @@
+{
+  "shots": [["open", 6.4], ["pick", 0.8], ["drill", 0.8], ["greg", 1.6], ["throw", 2.4], ["salvo", 1.6], ["army", 1.6], ["slam", 0.8], ["arrow", 0.8], ["ducks", 2.4], ["dragon", 1.6], ["ride", 1.6], ["party", 2.4], ["bite", 0.8], ["forge", 0.8], ["bell", 0.4], ["gong", 0.4], ["rain", 0.4], ["fountain", 0.4], ["burst", 0.8], ["last", 0.8], ["gem", 9.6]],
+  "words": [
+    [6.4, 7.2, "Dig."],
+    [7.2, 8.0, "Dig harder."],
+    [8.0, 9.6, "This is Greg."],
+    [9.6, 10.8, "You can throw Greg."],
+    [12.0, 13.6, "And his friends."],
+    [16.8, 17.95, "Exploding ducks."],
+    [19.2, 20.8, "Also, a dragon."],
+    [22.4, 24.8, "Dance break."]
+  ]
+}

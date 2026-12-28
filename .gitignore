@@ -1,0 +1,12 @@
+node_modules
+dist
+blender/out
+blender/__pycache__
+.vercel
+.env*
+.claude
+.github/modernize
+blender/*.blend
+blender/*.blend1
+film
+trailer/*.mp4

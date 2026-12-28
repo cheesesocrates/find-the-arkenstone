@@ -1,0 +1,6 @@
+#!/bin/sh
+# Nothing is committed to main unless the owner says yes.
+if [ "$(git symbolic-ref --short HEAD)" = main ] && [ "$OWNER_SAYS_YES" != 1 ]; then
+  echo "main is locked. Use a branch, or ask the owner."
+  exit 1
+fi
