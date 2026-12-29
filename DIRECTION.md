@@ -40,6 +40,9 @@
 38. **Two builds:** `npm run build` is the live game. `npm start` builds with `--mode test`, which adds the debug menu, `window.ark` and `?seed=`. Never publish a test build.
 39. **Checking the live game:** `tools/look/live.mjs <address> <folder>` plays it like a stranger, `tools/look/oldsave.mjs` checks that old saves still open.
 40. **Visits:** Vercel Web Analytics counts page visits, only on the live site.
+41. **When it cannot start:** `src/welcome.js`. Phones get a still picture (`public/hall.jpg`) and the address; nothing heavy loads until a mouse or a key shows up. No 3D and a failed download each say so.
+42. **Sharing:** `public/og.jpg` is the picture shown with a shared link. The end screen copies the result as text.
+43. **Checking the doors:** `node tools/look/doors.mjs dist <folder>` tries the phone, no 3D, a failed download, New hoard and the result button on the clean build.
 
 ## Trailer
 39 seconds, 1080p, 60 frames a second, filmed in Ultra. Videos stay out of git. Every throw, power and secret shown must be possible in the game (one throw is six dwarves at most). Shots look towards the gate, where the sun comes in. The tools are in `tools/trailer/`:

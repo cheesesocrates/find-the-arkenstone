@@ -6,19 +6,39 @@
 <meta name="theme-color" content="#14121f">
 <title>Find the Arkenstone</title>
 <meta name="description" content="Dig through a hundred million coins under the mountain.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://find-the-arkenstone.vercel.app/">
+<meta property="og:site_name" content="Find the Arkenstone">
+<meta property="og:title" content="Find the Arkenstone">
+<meta property="og:description" content="Dig through a hundred million coins. Hire dwarves. Throw them. Free in your browser, on a computer.">
+<meta property="og:image" content="https://find-the-arkenstone.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hall under a mountain, filled with gold coins">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23fff' d='M10 3h12l8 10-14 17L2 13z'/><path fill='%23b9c8ff' d='M10 3l6 10L2 13z'/><path fill='%23ffd0e6' d='M30 13L16 30V13z'/></svg>">
 </head>
-<body class="title">
+<body class="title wait">
 <canvas id="c" aria-label="The hoard under the mountain"></canvas>
 <main>
   <section id="intro">
     <h1 id="mark" aria-label="Find the Arkenstone"></h1>
     <p class="lead">It is under there somewhere.</p>
-    <button id="start" type="button">Start digging</button>
+    <button id="start" type="button" disabled>Loading</button>
     <button id="fresh" type="button" hidden>New hoard</button>
+    <div id="sure" hidden>
+      <p id="sureText"></p>
+      <button id="keep" type="button">Keep my hoard</button>
+      <button id="wipe" type="button">Delete it</button>
+    </div>
+    <div id="stuck" role="status" hidden>
+      <p><span id="stuckText"></span> <b id="stuckLink" hidden>find-the-arkenstone.vercel.app</b></p>
+      <button id="stuckDo" type="button"></button>
+    </div>
     <button id="gear" type="button">Settings</button>
     <p class="keys"><b>WASD</b> walk <b>Mouse</b> look <b>Hold click</b> dig <b>Space</b> jump <b>E</b> shop, at the scale <b>L</b> secrets <b>Esc</b> settings <b>P</b> performance</p>
-    <p class="by">Made by <a href="https://www.instagram.com/ayanevenknow/" target="_blank" rel="noopener">@ayanevenknow</a> <a href="https://github.com/cheesesocrates" target="_blank" rel="noopener">GitHub</a> <a href="https://www.patreon.com/cw/Ayaonh" target="_blank" rel="noopener">Patreon</a></p>
+    <p class="by">Made by <a href="https://www.instagram.com/ayanevenknow/" target="_blank" rel="noopener">@ayanevenknow</a> <a href="https://github.com/cheesesocrates/find-the-arkenstone" target="_blank" rel="noopener">GitHub</a> <a href="https://www.patreon.com/cw/Ayaonh" target="_blank" rel="noopener">Patreon</a> <a href="https://github.com/cheesesocrates/find-the-arkenstone/issues/new?template=problem.yml" target="_blank" rel="noopener">Report a problem</a></p>
   </section>
 
   <section id="hud" aria-label="Your haul">
@@ -86,6 +106,7 @@
     <p id="endText"></p>
     <button id="more" type="button">Keep digging</button>
     <button id="again" type="button">New hoard</button>
+    <button id="copy" type="button">Copy my result</button>
   </section>
 
   <section id="graphics" hidden aria-label="Settings">
@@ -95,7 +116,10 @@
       <p id="chipHelp" hidden>That is the slow chip built into the processor. If this computer also has a graphics card, open Windows Settings, System, Display, Graphics, add your browser, pick High performance and restart the browser.</p>
     </div>
     <div id="sets"></div>
-    <button id="graphicsOut" type="button">Esc  Back to digging</button>
+    <div class="out">
+      <button id="graphicsOut" type="button">Esc  Back to digging</button>
+      <a href="https://github.com/cheesesocrates/find-the-arkenstone/issues/new?template=problem.yml" target="_blank" rel="noopener">Report a problem</a>
+    </div>
   </section>
 
   <aside id="perf" hidden aria-label="Performance"></aside>

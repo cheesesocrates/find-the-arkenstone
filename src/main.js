@@ -14,6 +14,7 @@ import { Debug } from './debug.js';
 import { Settings } from './settings.js';
 import { mark } from './mark.js';
 import { load, loadOld, store } from './save.js';
+import { SITE, can3D, copy, giveUp, noMouse, waitForMouse } from './welcome.js';
 import { COINS_PER_M3, DOOR, DRAGON, FORGE, GONGS, SCALE, SPAWN, floorAt } from './world.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,8 +28,26 @@ const FULL = 'Storage full! Coins are not being collected. Sell at the scale.';
 $('mark').innerHTML = mark('FIND THE', 'small') + mark('ARKENSTONE', 'big');
 $('mark2').innerHTML = mark('ARKENSTONE', 'big');
 
-const models = await loadModels('/models.bin');
-const app = { game: null, view: new View(canvas, models) };
+// The live game is built without cheats or console access.
+const TEST = import.meta.env.MODE !== 'production';
+if (!TEST) {
+  countVisit();
+}
+const NO_3D = 'This browser cannot show 3D right now. Turn on hardware acceleration in its settings, or try another browser.';
+if (noMouse()) {
+  await waitForMouse();
+}
+if (!can3D()) {
+  await giveUp(NO_3D);
+}
+const models = await loadModels('/models.bin').catch(() => giveUp('The hoard did not load. Check your connection.'));
+const app = { game: null, view: null };
+try {
+  app.view = new View(canvas, models);
+} catch (e) {
+  console.error(e);
+  await giveUp(NO_3D);
+}
 const view = app.view;
 const sound = new Sound();
 const hud = new Hud();
@@ -37,8 +56,6 @@ app.sound = sound;
 const settings = new Settings(app);
 app.settings = settings;
 const perf = new Perf(app);
-// The live game is built without cheats or console access.
-const TEST = import.meta.env.MODE !== 'production';
 const debug = TEST ? new Debug(app) : null;
 
 let state = 'title';
@@ -935,12 +952,13 @@ function showEnd() {
   const min = Math.max(1, Math.round(g.time / 60));
   $('endText').textContent = `${moved.toLocaleString('en')} coins dug up in ${min} minute${min === 1 ? '' : 's'}. ${Object.keys(g.secrets).length} of ${SECRETS.length} secrets.`;
   $('again').textContent = `Next hoard, gold worth ${g.renown + 2} times`;
+  $('copy').textContent = 'Copy my result';
   $('end').hidden = false;
   if (calm) {
     return;
   }
   gsap.from('#mark2 .ch', { y: -160, opacity: 0, duration: 0.9, ease: 'back.out(1.3)', stagger: 0.045 });
-  gsap.from('#endText, #more, #again', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out', stagger: 0.09, delay: 0.7 });
+  gsap.from('#endText, #more, #again, #copy', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out', stagger: 0.09, delay: 0.7 });
 }
 
 $('more').addEventListener('click', () => {
@@ -952,7 +970,28 @@ $('more').addEventListener('click', () => {
   lock();
 });
 $('again').addEventListener('click', () => restart(true));
-$('fresh').addEventListener('click', () => {
+$('copy').addEventListener('click', async () => {
+  const ok = await copy(`I found the Arkenstone! ${$('endText').textContent} ${SITE}`);
+  $('copy').textContent = ok ? 'Copied' : 'Could not copy';
+});
+
+// A save is only thrown away after a second, separate yes.
+function askWipe(on) {
+  const g = app.game;
+  const n = Object.keys(g.secrets).length;
+  $('sureText').textContent = `Start over? You lose your gold, tools, crew and ${n === 1 ? '1 secret' : `${n} secrets`} for good.`;
+  $('sure').hidden = !on;
+  $('start').hidden = on;
+  $('fresh').hidden = on;
+  $(on ? 'keep' : 'start').focus({ focusVisible: false });
+}
+$('fresh').addEventListener('click', () => askWipe(true));
+$('keep').addEventListener('click', () => askWipe(false));
+$('wipe').addEventListener('click', () => {
+  if (state !== 'title') {
+    return;
+  }
+  moved = false;
   restart();
   play();
 });
@@ -992,7 +1031,7 @@ function play() {
   if (!calm) {
     tl.to('#mark .big .ch', { y: () => innerHeight * 1.1, duration: 0.75, ease: 'power3.in', stagger: { each: 0.035, from: 'random' } }, 0);
   }
-  tl.to('#mark .small, .lead, #start, #fresh, #gear, .keys, .by', { opacity: 0, duration: 0.25 }, 0);
+  tl.to('#mark .small, .lead, #start, #fresh, #sure, #gear, .keys, .by', { opacity: 0, duration: 0.25 }, 0);
   tl.to(cam, { mix: 1, duration: calm ? 0.01 : 1.9, ease: 'power3.inOut' }, calm ? 0 : 0.25);
   tl.call(go);
   tl.to('#hud', { opacity: 1, duration: 0.5 });
@@ -1023,7 +1062,7 @@ function save() {
 }
 
 $('start').addEventListener('click', play);
-for (const b of document.querySelectorAll('#start, #fresh, #more, #again')) {
+for (const b of document.querySelectorAll('#start, #fresh, #keep, #wipe, #more, #again, #copy')) {
   b.addEventListener('pointerenter', () => gsap.to(b, { x: 6, duration: 0.3, ease: 'back.out(2.4)' }));
   b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, duration: 0.3, ease: 'power2.out' }));
 }
@@ -1092,6 +1131,10 @@ addEventListener('keydown', (e) => {
     return;
   }
   if (settings.open) {
+    return;
+  }
+  if (k === 'escape' && !$('sure').hidden && state === 'title') {
+    askWipe(false);
     return;
   }
   if (k === 'escape' || k === 'e') {
@@ -1419,6 +1462,9 @@ async function boot() {
     view.tool.geometry = view.toolGeos[app.game.lvl.tool];
     hud.shown = app.game.purse;
   }
+  $('start').textContent = 'Start digging';
+  $('start').disabled = false;
+  document.body.classList.remove('wait');
   if (app.game.earned > 0) {
     $('start').textContent = 'Keep digging';
     $('fresh').hidden = false;
@@ -1428,7 +1474,6 @@ async function boot() {
   gsap.ticker.lagSmoothing(0);
   gsap.ticker.add(frame);
   if (!TEST) {
-    countVisit();
     return;
   }
   window.ark = { POSE, settings, shop, openStore, app, view, perf, hud, sound, cam, end, look: (y, p) => { yaw = y; pitch = p; }, hold: (v) => { held = v; }, state: () => state };

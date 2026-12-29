@@ -1,8 +1,10 @@
 # Find the Arkenstone
 
+[![Greg the dwarf is thrown across a hall full of gold, and his friends follow](docs/greg.webp)](https://find-the-arkenstone.vercel.app)
+
 A first-person digging game in the browser. Dig through more than a hundred million coins, sell them, buy better tools, hire dwarves, throw the dwarves, and find the one stone under it all.
 
-Play: https://find-the-arkenstone.vercel.app
+**[Play it in your browser](https://find-the-arkenstone.vercel.app).** It is free and needs a computer with a keyboard and a mouse.
 
 Made by [@ayanevenknow](https://www.instagram.com/ayanevenknow/). Support it on [Patreon](https://www.patreon.com/cw/Ayaonh).
 
@@ -27,7 +29,7 @@ This is a fan project. It is not connected to the Tolkien Estate or Middle-earth
 
 ## Changes
 
-Open a pull request. Nothing reaches `main` without a yes from the owner.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Nothing reaches `main` without a yes from the owner.
 
 ## Licence
 
