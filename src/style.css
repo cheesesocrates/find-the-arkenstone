@@ -90,8 +90,12 @@ button:focus-visible {
 }
 #start,
 #fresh,
+#keep,
+#wipe,
+#stuckDo,
 #more,
-#again {
+#again,
+#copy {
   min-height: 60px;
   padding: 10px 30px 12px;
   background: var(--gold);
@@ -103,7 +107,60 @@ button:focus-visible {
 #start {
   margin-top: auto;
 }
+#start:disabled {
+  background: #3a3346;
+  color: var(--paper);
+  cursor: default;
+}
+.wait #gear {
+  visibility: hidden;
+}
+#sure,
+#stuck {
+  margin-top: auto;
+}
+#sure p,
+#stuck p {
+  max-width: 24em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+  font-size: clamp(22px, 2vw, 32px);
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+}
+#stuck b {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--gold);
+  user-select: text;
+}
+#keep {
+  margin-right: 14px;
+}
+.stuck {
+  background: #0d0b16 url("/hall.jpg") center / cover;
+}
+.stuck canvas,
+.stuck #start,
+.stuck #gear,
+.stuck .keys {
+  display: none;
+}
+.stuck #intro {
+  overflow-y: auto;
+}
+@media (max-height: 500px) {
+  .stuck .lead {
+    display: none;
+  }
+}
+.copy {
+  position: fixed;
+  opacity: 0;
+}
 #fresh,
+#wipe,
+#copy,
 #again {
   margin-top: 12px;
   background: var(--paper);
@@ -112,8 +169,12 @@ button:focus-visible {
 }
 #start:active,
 #fresh:active,
+#keep:active,
+#wipe:active,
+#stuckDo:active,
 #more:active,
-#again:active {
+#again:active,
+#copy:active {
   background: #fff;
 }
 .keys {
@@ -753,19 +814,19 @@ button:focus-visible {
 .by a {
   display: inline-block;
   padding: 6px 0;
-  margin: -6px 0 -6px 18px;
+  margin: -6px 18px -6px 0;
   color: var(--gold);
   font-weight: 800;
   text-decoration: none;
 }
-.by a:first-child {
-  margin-left: 0;
+.by a:last-child {
+  margin-right: 0;
 }
 .by a:hover,
 .by a:focus-visible {
   color: #fff6e2;
 }
-@media (max-width: 1500px) {
+@media (max-width: 1620px) {
   .by {
     position: static;
     margin-top: 8px;
@@ -845,8 +906,22 @@ button:focus-visible {
 .set button[aria-pressed="true"] {
   color: var(--gold);
 }
+.out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+}
+.out a {
+  padding: 10px 0;
+  color: inherit;
+}
+.out a:hover,
+.out a:focus-visible {
+  color: var(--gold);
+}
 #graphicsOut {
-  align-self: flex-start;
   min-height: 48px;
   font-size: 22px;
   font-weight: 800;

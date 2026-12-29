@@ -1,0 +1,21 @@
+name: Report a problem
+description: Something in the game is broken, slow or confusing.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A screenshot helps. You can paste it straight into this box.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and computer
+      placeholder: Chrome on a Windows laptop
+  - type: textarea
+    id: settings
+    attributes:
+      label: If it is slow
+      description: Press P in the game and copy the frame rate and the graphics chip.
